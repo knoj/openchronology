@@ -2,3 +2,6 @@
 Thumbs.db
 *.log
 node_modules/
+
+# Claude Code local worktrees and settings
+.claude/
