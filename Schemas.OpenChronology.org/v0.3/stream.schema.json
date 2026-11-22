@@ -24,7 +24,7 @@
     "schema_version": {
       "type": "string",
       "const": "0.3",
-      "description": "Must be '0.2'. Identifies the OpenChronology spec version this stream conforms to."
+      "description": "Must be '0.3'. Identifies the OpenChronology spec version this stream conforms to."
     },
 
     "title": {

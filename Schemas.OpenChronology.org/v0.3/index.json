@@ -6,7 +6,7 @@
   "openchronology": {
     "spec_version": "0.3",
     "spec_status": "pre-release",
-    "spec_url": "https://openchronology.org/specification.html",
+    "spec_url": "https://openchronology.org/specification.php",
     "github": "https://github.com/knoj/openchronology",
     "license": "CC-BY-4.0",
     "base_url": "https://schemas.openchronology.org/v0.3/",

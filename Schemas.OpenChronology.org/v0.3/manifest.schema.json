@@ -24,7 +24,7 @@
         "schema_version": {
           "type": "string",
           "const": "0.3",
-          "description": "Must be '0.2'. Parsers use this to select the correct parsing rules."
+          "description": "Must be '0.3'. Parsers use this to select the correct parsing rules."
         },
         "package_id": {
           "type": "string",

@@ -865,7 +865,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         </div>
 
         <h3 class="sec-sub" id="s9-3">9.3 JSON Schema Registry</h3>
-        <p>Machine-readable JSON Schemas (draft/2020-12) are published at <a href="https://schemas.openchronology.org/v0.3/">schemas.openchronology.org/v0.3/</a>:</p>
+        <p>Machine-readable JSON Schemas (draft/2020-12) are published at <a href="https://schemas.openchronology.org/v0.3/index.json">schemas.openchronology.org/v0.3/</a>:</p>
         <div class="schema-row">
           <div class="schema-item"><span class="schema-file">core.schema.json</span><span class="schema-desc">Minimum required structure of a .chron file. The Tier 1 normative conformance floor.</span></div>
           <div class="schema-item"><span class="schema-file">full.schema.json</span><span class="schema-desc">Complete .chron validation including all optional blocks. Required for Tier 3.</span></div>

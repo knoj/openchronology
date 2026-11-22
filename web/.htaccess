@@ -1,5 +1,49 @@
+# openchronology.org
+
+Options -Indexes
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS and the bare host
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^(.*)$ https://openchronology.org/$1 [R=301,L]
+
+    # Old .html URLs (site moved to PHP) -> current pages
+    RewriteRule ^(index|specification|sql-schema|libraries|working-group|ai-guide)\.html$ /$1.php [R=301,L]
+
+    # Spec version aliases. specification.php is always the latest version.
+    # /spec, /spec/latest, and /spec/vX.Y all land there until archived versions are published.
+    RewriteRule ^spec/?$                 /specification.php [R=302,L]
+    RewriteRule ^spec/latest/?$          /specification.php [R=302,L]
+    RewriteRule ^spec/v[0-9]+\.[0-9]+/?$ /specification.php [R=302,L]
+
+    # Clean URLs: /specification -> specification.php (served in place, no redirect)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/$1.php -f
+    RewriteRule ^([a-z0-9-]+)/?$ /$1.php [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType application/json .json .chron
+    AddType text/markdown .md
+    AddType text/plain .txt
+</IfModule>
+
 <IfModule mod_headers.c>
+    # CORS: examples and the reference parser are meant to be fetched cross-origin
     Header set Access-Control-Allow-Origin "*"
     Header set Access-Control-Allow-Methods "GET, OPTIONS"
     Header set Access-Control-Allow-Headers "Content-Type"
+
+    # Security headers
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'"
 </IfModule>

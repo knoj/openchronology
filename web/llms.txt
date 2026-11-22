@@ -1,0 +1,27 @@
+# OpenChronology
+
+> OpenChronology is an open standard (CC-BY-4.0) for storing, sharing, and visualizing chronological data. Each .chron file holds one event as JSON. Related file types: .chroncal (calendar), .chronverse (universe), .chronpkg (bundle), .chronstream (NDJSON feed).
+
+The current spec version is listed in the machine-readable registry index. Always check it before generating files, because version numbers in older copies of guides may be stale.
+
+## Current version
+
+- [Registry index (current version is "latest_prerelease" or "latest_stable")](https://schemas.openchronology.org/index.json)
+- [Latest schemas (redirects to the current version folder)](https://schemas.openchronology.org/latest/)
+
+## Docs
+
+- [Specification (always the latest version)](https://openchronology.org/specification.php)
+- [AI Guide: context block for building .chron files and viewers](https://openchronology.org/ai-guide.php)
+- [Advisory SQL schema](https://openchronology.org/sql-schema.php)
+- [Reference parser (ESM)](https://openchronology.org/src/openchronology.js)
+- [Example .chron files](https://openchronology.org/examples/events/index.json)
+
+## Tools
+
+- [Chronology Studio: authoring, validation, conversion, viewers](https://chronology.studio/)
+- [Validator](https://chronology.studio/tools/validator.php)
+
+## Optional
+
+- [GitHub repository](https://github.com/knoj/openchronology)

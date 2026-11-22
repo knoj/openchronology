@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OpenChronology Schema Registry — v0.3</title>
   <meta name="description" content="Machine-readable JSON Schema files for the OpenChronology open standard. Validate .chron, .chroncal, .chronverse, .chronpkg, and .chronstream files.">
+  <link rel="canonical" href="https://schemas.openchronology.org/">
+  <meta property="og:title" content="OpenChronology Schema Registry">
+  <meta property="og:description" content="Machine-readable JSON Schema files for the OpenChronology open standard.">
+  <meta property="og:url" content="https://schemas.openchronology.org/">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -369,6 +374,11 @@
           policy is available at <a href="v0.3/index.json">schemas.openchronology.org/v0.3/index.json</a>.
           The root registry index listing all spec versions is at
           <a href="index.json">schemas.openchronology.org/index.json</a>.
+          To always reach the newest schemas, use
+          <a href="latest/index.json">schemas.openchronology.org/latest/</a>, which redirects to the
+          current version. Files you publish should still reference a fixed version folder in
+          <code>$schema</code> (for example <code>/v0.3/core.schema.json</code>) so they keep
+          validating against the version they were written for.
         </p>
       </div>
     </div>
@@ -561,7 +571,7 @@
       </div>
       <ul class="footer-links">
         <li><a href="https://openchronology.org">openchronology.org</a></li>
-        <li><a href="https://openchronology.org/specification.html">Specification</a></li>
+        <li><a href="https://openchronology.org/specification.php">Specification</a></li>
         <li><a href="https://github.com/knoj/openchronology">GitHub</a></li>
       </ul>
       <div class="footer-copy">v0.3 Pre-Release · CC-BY-4.0</div>

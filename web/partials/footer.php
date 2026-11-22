@@ -24,7 +24,7 @@ $page_scripts = $page_scripts ?? '';
         <span class="footer-brand-dot" aria-hidden="true"></span>
         OpenChronology
       </a>
-      <p class="footer-tagline">An open standard for chronological data.<br>CC-BY-4.0 &nbsp;&#183;&nbsp; Spec v0.3 Pre-Release</p>
+      <p class="footer-tagline">An open standard for chronological data.<br>CC-BY-4.0 &nbsp;&#183;&nbsp; Spec v<?= OC_VER ?> <?= OC_STATUS ?></p>
     </div>
     <ul class="footer-links">
       <li><a href="/specification.php">Specification</a></li>

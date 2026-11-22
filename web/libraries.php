@@ -1,5 +1,5 @@
 <?php
-$page_title = 'Libraries &amp; Implementations — OpenChronology';
+$page_title = 'Libraries & Implementations — OpenChronology';
 $page_desc  = 'Community-built parsers, SDKs, and tools that implement the OpenChronology standard across every major programming language.';
 $page_url   = 'https://openchronology.org/libraries.php';
 $active_nav = 'libraries';
@@ -101,7 +101,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <a href="https://openchronology.org/src/openchronology.js" target="_blank" rel="noopener"><code>openchronology.org/src/openchronology.js</code></a>.
         ESM module. Covers <code>parse</code>, <code>validate</code>, <code>create</code>, and <code>render</code> (via
         <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>).
-        Spec v0.3. Maintained by the OpenChronology Working Group.</span>
+        Spec v<?= OC_VER ?>. Maintained by the OpenChronology Working Group.</span>
       </div>
     </div>
 
@@ -134,7 +134,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         in minutes.
       </li>
       <li>
-        <strong><a href="https://openchronology.org/examples/events/" target="_blank" rel="noopener">Example <code>.chron</code> files</a></strong> —
+        <strong><a href="https://openchronology.org/examples/events/index.json" target="_blank" rel="noopener">Example <code>.chron</code> files</a></strong> —
         17 validated events you can use as test fixtures.
       </li>
     </ul>

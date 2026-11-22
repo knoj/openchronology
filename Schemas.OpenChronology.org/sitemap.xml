@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://schemas.openchronology.org/</loc></url>
+  <url><loc>https://schemas.openchronology.org/index.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/calendar.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/core.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/full.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/index.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/manifest.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/stream.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.2/universe.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/calendar.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/core.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/full.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/index.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/manifest.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/stream.schema.json</loc></url>
+  <url><loc>https://schemas.openchronology.org/v0.3/universe.schema.json</loc></url>
+</urlset>

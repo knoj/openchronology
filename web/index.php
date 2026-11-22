@@ -1,7 +1,7 @@
 <?php
 $page_title = 'OpenChronology, an open timeline and event standard — OpenChronology';
 $page_desc  = 'OpenChronology is an open timeline and event standard supporting real-world time and location as well as fictional universes and calendars.';
-$page_url   = 'https://openchronology.org/index.php';
+$page_url   = 'https://openchronology.org/';
 $active_nav = '';
 $page_head  = '
 <style>
@@ -330,7 +330,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
   <!-- ── Hero ───────────────────────────────── -->
   <header class="page-header page-header--hero">
     <div class="page-header-inner">
-      <span class="page-eyebrow animate-fade-up">Open Standard — Version 0.3</span>
+      <span class="page-eyebrow animate-fade-up">Open Standard — Version <?= OC_VER ?></span>
       <h1 class="page-title animate-fade-up delay-1">
         One language<br>for <em>every</em> moment<br>in time.
       </h1>
@@ -713,8 +713,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         </div>
       </div>
 
-      <a href="https://schemas.openchronology.org/v0.3/index.json" class="registry-url">
-        <span>schemas.openchronology.org</span>/v0.3/index.json →
+      <a href="<?= OC_SCHEMA_BASE ?>index.json" class="registry-url">
+        <span>schemas.openchronology.org</span>/v<?= OC_VER ?>/index.json →
       </a>
     </div>
   </section>
@@ -724,7 +724,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     <div class="container">
       <div class="status-inner">
         <div class="stat-item">
-          <div class="stat-value">0.3</div>
+          <div class="stat-value"><?= OC_VER ?></div>
           <div class="stat-label">Current Version</div>
           <div class="stat-sub">Pre-Release Draft — May 2026</div>
         </div>

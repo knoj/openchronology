@@ -25,6 +25,8 @@
  *   ?>
  */
 
+require_once __DIR__ . '/version.php';
+
 $active_nav = $active_nav ?? '';
 $page_head  = $page_head  ?? '';
 
@@ -44,6 +46,7 @@ function _oc_nav_class(string $key, string $active): string {
 <meta property="og:description" content="<?= htmlspecialchars($page_desc) ?>">
 <meta property="og:url"         content="<?= htmlspecialchars($page_url) ?>">
 <meta property="og:type"        content="website">
+<link rel="canonical" href="<?= htmlspecialchars($page_url) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

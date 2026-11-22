@@ -175,8 +175,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     <div class="context-block-wrap" aria-labelledby="cb-title">
       <div class="context-block-header">
         <div>
-          <div class="context-block-title" id="cb-title">OpenChronology v0.3 &#8212; AI Context Block</div>
-          <div class="context-block-meta">~700 tokens &nbsp;&#183;&nbsp; Works with ChatGPT, Claude, Gemini, and others</div>
+          <div class="context-block-title" id="cb-title">OpenChronology v<?= OC_VER ?> &#8212; AI Context Block</div>
+          <div class="context-block-meta">~900 tokens &nbsp;&#183;&nbsp; Works with ChatGPT, Claude, Gemini, and others</div>
         </div>
         <button class="copy-btn" id="copyBtn" onclick="copyContextBlock()" aria-label="Copy context block to clipboard">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -187,7 +187,21 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         </button>
       </div>
       <textarea class="context-block-text" id="contextBlock" readonly spellcheck="false"
-                aria-label="OpenChronology AI context block — select all and copy, or use the button above">You are helping create OpenChronology .chron files — an open standard for portable chronological data.
+                aria-label="OpenChronology AI context block — select all and copy, or use the button above">OpenChronology AI Context Block, spec v<?= OC_VER ?> 
+
+Source:      https://openchronology.org/ai-guide.php
+Credit:      "OpenChronology AI Context Block" by the OpenChronology Working Group (openchronology.org)
+License:     CC-BY-4.0, https://creativecommons.org/licenses/by/4.0/
+             Keep these lines with any copy. If you change the block, note that it was modified.
+
+You are helping create OpenChronology .chron files — an open standard for portable chronological data.
+
+VERSION CHECK
+This block describes spec v<?= OC_VER ?>. If you can browse the web, fetch
+<?= OC_REGISTRY_INDEX ?> and read "latest_stable" (or "latest_prerelease"
+when latest_stable is null). If it lists a newer version than v<?= OC_VER ?>, tell the user this
+block may be out of date and point them to https://openchronology.org/ai-guide.php for the
+current one. Otherwise, use v<?= OC_VER ?> exactly as described below.
 
 WHAT IS A .chron FILE
 Each .chron file stores exactly one event as JSON with a .chron extension.
@@ -195,7 +209,7 @@ One event = one file. Files are self-contained and independently citable.
 
 MINIMUM VALID FILE  (only 3 fields are required)
 {
-  "meta": { "schema_version": "0.3" },
+  "meta": { "schema_version": "<?= OC_VER ?>" },
   "event": {
     "id": "550e8400-e29b-41d4-a716-446655440000",
     "content": { "title": "Name of the event" }
@@ -203,7 +217,7 @@ MINIMUM VALID FILE  (only 3 fields are required)
 }
 
 RULES
-- schema_version is always "0.3"
+- schema_version is always "<?= OC_VER ?>" for files built from this block
 - event.id must be a UUID v4 — generate a fresh, unique one per file
 - event.content.title is the only other required field
 - All other fields are optional
@@ -212,7 +226,8 @@ RULES
 FULL FIELD REFERENCE
 
 meta:
-  schema_version    "0.3"  (required)
+  schema_version    "<?= OC_VER ?>"  (required)
+  $schema           "<?= OC_SCHEMA_BASE ?>core.schema.json"  (recommended)
   author            "Name" or ["Name1", "Name2"]
   license           "CC-BY-4.0" or other SPDX identifier
   canonical_url     full URL if hosted
@@ -255,7 +270,8 @@ event:
 WORKED EXAMPLE
 {
   "meta": {
-    "schema_version": "0.3",
+    "schema_version": "<?= OC_VER ?>",
+    "$schema": "<?= OC_SCHEMA_BASE ?>core.schema.json",
     "author": "Your Name",
     "license": "CC-BY-4.0"
   },
@@ -293,10 +309,12 @@ WORKED EXAMPLE
 }
 
 VALIDATION AND TOOLS
-- Validate files:  https://chronology.studio/tools/validator.html
+- Validate files:  https://chronology.studio/tools/validator.php
 - Visualize files: https://chronology.studio/tools/timeline-viewer/
-- Author files:    https://chronology.studio/tools/event-author.html
-- Full spec:       https://openchronology.org/specification.html
+- Author files:    https://chronology.studio/tools/event-author.php
+- Full spec:       https://openchronology.org/specification.php  (always the latest version)
+- JSON Schemas:    <?= OC_SCHEMA_BASE ?>  (this version)
+- Version registry: <?= OC_REGISTRY_INDEX ?> 
 - Reference parser (ESM, browser-ready): https://openchronology.org/src/openchronology.js</textarea>
       <div class="context-block-footer">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ink-muted);flex-shrink:0" aria-hidden="true">
@@ -306,7 +324,10 @@ VALIDATION AND TOOLS
         </svg>
         <p class="context-block-footer-note">
           <strong>Free to use and share.</strong>
-          Published under CC-BY-4.0. Embed it in your own tools, guides, or prompts without attribution.
+          Published under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener license">CC-BY-4.0</a>:
+          copy, adapt, and embed it in your own tools, guides, or prompts, including commercially.
+          Credit OpenChronology by keeping the Source, Credit, and License lines at the top of the block,
+          and note it if you modify the block.
         </p>
       </div>
     </div>

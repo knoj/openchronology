@@ -1,5 +1,46 @@
+# schemas.openchronology.org
+
+Options -Indexes
+DirectoryIndex index.html index.json
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS and the bare host
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^(.*)$ https://schemas.openchronology.org/$1 [R=301,L]
+
+    # /latest/ always points at the current version.
+    # RELEASE STEP: change v0.3 below, and "latest_prerelease"/"latest_stable" in index.json.
+    # 302 (not 301) so browsers and caches never pin an old target.
+    RewriteRule ^latest/?$        /v0.3/index.json [R=302,L]
+    RewriteRule ^latest/(.+)$     /v0.3/$1         [R=302,L]
+</IfModule>
+
+<IfModule mod_mime.c>
+    AddType application/json .json
+</IfModule>
+
 <IfModule mod_headers.c>
+    # CORS: schemas must be fetchable by any validator or browser tool
     Header set Access-Control-Allow-Origin "*"
     Header set Access-Control-Allow-Methods "GET, OPTIONS"
     Header set Access-Control-Allow-Headers "Content-Type"
+
+    # Security headers
+    Header always set Strict-Transport-Security "max-age=31536000"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    Header always set Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+
+    # Versioned schemas are effectively immutable once published; the registry index changes.
+    <FilesMatch "\.schema\.json$">
+        Header set Cache-Control "public, max-age=86400"
+    </FilesMatch>
+    <FilesMatch "^index\.json$">
+        Header set Cache-Control "public, max-age=3600"
+    </FilesMatch>
 </IfModule>
