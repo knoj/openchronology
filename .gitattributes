@@ -1,0 +1,17 @@
+# Normalize line endings: store and check out text files with LF on every machine,
+# regardless of each machine's core.autocrlf setting. Matches the Linux web server.
+* text=auto eol=lf
+
+# Binary files: never touch line endings
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.chronpkg binary
+*.pdf binary
+*.docx binary
