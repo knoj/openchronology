@@ -37,9 +37,9 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <strong>This page is coming soon.</strong>
         The OpenChronology standard is pre-release and the library ecosystem is just getting started.
         This page will be the living registry of community implementations as they appear.
-        In the meantime, see the <a href="/specification.php">specification</a> or use
-        <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>
-        as the reference JavaScript implementation.
+        In the meantime, see the <a href="/specification.php">specification</a> or try
+        <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>,
+        a free demonstration toolset built on the standard.
       </div>
     </div>
 
@@ -99,9 +99,49 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <strong>openchronology.js</strong> — JavaScript / Browser &amp; Node.js<br>
         <span style="opacity:0.8">The official reference parser, hosted at
         <a href="https://openchronology.org/src/openchronology.js" target="_blank" rel="noopener"><code>openchronology.org/src/openchronology.js</code></a>.
-        ESM module. Covers <code>parse</code>, <code>validate</code>, <code>create</code>, and <code>render</code> (via
-        <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>).
+        ESM module. Covers <code>parse</code>, <code>validate</code>, <code>create</code>, and <code>render</code>
+        (rendering is shown in <a href="#implementations">Chronology Studio</a>, a free demonstration toolset).
         Spec v<?= OC_VER ?>. Maintained by the OpenChronology Working Group.</span>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ─── IMPLEMENTATIONS ──────────────────────────────────────────────── -->
+  <section class="section" id="implementations">
+
+    <div class="section-label">Implementations</div>
+    <h2 class="section-title" style="margin-top:0">Tools built on OpenChronology</h2>
+
+    <div class="section-body">
+      <p>Applications and toolsets that read, write, or display OpenChronology files.
+        Listings are examples of the standard in use; inclusion is not an endorsement or a
+        conformance claim.</p>
+    </div>
+
+    <div class="callout callout--reference" style="margin-top:20px">
+      <div class="callout-icon" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="14" rx="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="18" x2="12" y2="21"/>
+        </svg>
+      </div>
+      <div>
+        <strong><a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a></strong> (Web / Browser)<br>
+        <span style="opacity:0.8">A free demonstration toolset for the standard: authors for events, calendars,
+        and universes; a validator and upgrader; a format converter; a package builder; and four timeline viewers.
+        Runs entirely in the browser, and no files are uploaded.</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <span class="code-tag"><code>parse</code></span>
+          <span class="code-tag"><code>validate</code></span>
+          <span class="code-tag"><code>create</code></span>
+          <span class="code-tag"><code>calendar</code></span>
+          <span class="code-tag"><code>universe</code></span>
+          <span class="code-tag"><code>package</code></span>
+          <span class="code-tag"><code>render</code></span>
+        </div>
       </div>
     </div>
 

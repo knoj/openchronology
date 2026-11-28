@@ -5,3 +5,6 @@ node_modules/
 
 # Claude Code local worktrees and settings
 .claude/
+
+# Private project notes (kept local, never pushed)
+notes/

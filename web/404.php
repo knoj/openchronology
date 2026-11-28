@@ -25,7 +25,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <li><a href="https://schemas.openchronology.org/">Schema Registry</a></li>
         <li><a href="/ai-guide.php">AI Guide</a></li>
         <li><a href="/libraries.php">Libraries</a></li>
-        <li><a href="https://chronology.studio/">Chronology Studio tools</a></li>
       </ul>
     </div>
   </section>

@@ -6,7 +6,6 @@ An open standard for storing, sharing, and visualizing chronological data across
 - **Specification:** https://openchronology.org/specification.php (always the latest version)
 - **Schemas:** https://schemas.openchronology.org/ (fixed versions in `/vX.Y/`, newest via `/latest/`)
 - **AI Guide:** https://openchronology.org/ai-guide.php
-- **Tools:** https://chronology.studio/
 
 ## File family
 
@@ -30,7 +29,7 @@ An open standard for storing, sharing, and visualizing chronological data across
 1. Add the new schema folder `Schemas.OpenChronology.org/vX.Y/`. Never edit a published version folder except to fix descriptions.
 2. Update `latest_prerelease` (or `latest_stable`) in `Schemas.OpenChronology.org/index.json`.
 3. Update the `/latest/` redirect target in `Schemas.OpenChronology.org/.htaccess`.
-4. Update `OC_VER` in `web/partials/version.php` and in chronology.studio's `partials/version.php`.
+4. Update `OC_VER` in `web/partials/version.php`.
 5. Update `web/specification.php` and `web/sql-schema.php` content for the new version.
 6. Tag the release: `git tag -a vX.Y -m "OpenChronology vX.Y"` then `git push --tags`.
 
