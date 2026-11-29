@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "0.3",
-    "canonical_url": "https://1000yearproject.org/events/black-death-1347.chron",
+    "canonical_url": "https://openchronology.org/examples/events/black-death-1347.chron",
     "author": "OpenChronology Working Group",
     "license": "CC-BY-4.0",
     "generator": "OpenChronology Author — Hand-authored example",
@@ -22,7 +22,7 @@
       "date_label": "1347–1351",
       "tags": [
         "pandemic", "plague", "medieval", "europe", "population",
-        "disease", "yersinia-pestis", "social-history", "1000-year-project"
+        "disease", "yersinia-pestis", "social-history"
       ],
       "sources": [
         {

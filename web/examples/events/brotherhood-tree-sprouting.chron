@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "0.3",
-    "canonical_url": "https://1000yearproject.org/events/brotherhood-tree-sprouting.chron",
+    "canonical_url": "https://openchronology.org/examples/events/brotherhood-tree-sprouting.chron",
     "author": "OpenChronology Working Group",
     "license": "CC-BY-4.0",
     "generator": "OpenChronology Author — Hand-authored example",
@@ -22,7 +22,7 @@
       "date_label": "circa 25 BCE (over 2,000 years ago)",
       "tags": [
         "nature", "botany", "coast-redwood", "sequoia-sempervirens",
-        "california", "1000-year-project", "living-landmark", "deep-time"
+        "california", "living-landmark", "deep-time"
       ],
       "sources": [
         {

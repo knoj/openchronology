@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "0.3",
-    "canonical_url": "https://1000yearproject.org/events/apollo-11-moon-landing.chron",
+    "canonical_url": "https://openchronology.org/examples/events/apollo-11-moon-landing.chron",
     "author": "OpenChronology Working Group",
     "license": "CC-BY-4.0",
     "generator": "OpenChronology Author — Hand-authored example",
@@ -29,7 +29,7 @@
       "tags": [
         "space", "nasa", "apollo-program", "moon", "neil-armstrong",
         "buzz-aldrin", "michael-collins", "cold-war", "science",
-        "united-states", "1000-year-project"
+        "united-states"
       ],
       "sources": [
         {

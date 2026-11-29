@@ -458,7 +458,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         </div>
 
         <h3 class="sec-sub" id="s1-3">1.3 Founding Motivation</h3>
-        <p>OpenChronology was born from the <strong>1000 Year Project</strong> (<a href="https://1000yearproject.org">1000yearproject.org</a>) — an initiative to document the complete life of a redwood tree from the moment it sprouts to the day it falls, capturing daily photography, environmental sensor data, and eventually full lidar and photogrammetry scans across a millennium.</p>
+        <p>Consider documenting the complete life of a redwood tree, from the moment it sprouts to the day it falls: daily photography, environmental sensor data, and eventually full lidar and photogrammetry scans across a millennium.</p>
         <p>A redwood alive today may have sprouted before the Magna Carta was signed. Tracking it meaningfully requires a standard that can hold a daily humidity reading and a century of world history with equal precision.</p>
         <p>But the same standard that serves a thousand-year tree serves the video game developer building a fictional universe from scratch, the screenwriter mapping a character's journey across decades, the family historian connecting generations across a century, and the project manager tracking a six-week product launch.</p>
       </section>

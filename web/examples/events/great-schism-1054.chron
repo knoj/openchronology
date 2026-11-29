@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "0.3",
-    "canonical_url": "https://1000yearproject.org/events/great-schism-1054.chron",
+    "canonical_url": "https://openchronology.org/examples/events/great-schism-1054.chron",
     "author": "OpenChronology Working Group",
     "license": "CC-BY-4.0",
     "generator": "OpenChronology Author — Hand-authored example",
@@ -22,7 +22,7 @@
       "date_label": "July 16, 1054",
       "tags": [
         "religion", "christianity", "catholicism", "eastern-orthodoxy",
-        "medieval", "papacy", "byzantine-empire", "schism", "1000-year-project"
+        "medieval", "papacy", "byzantine-empire", "schism"
       ],
       "sources": [
         {

@@ -37,8 +37,6 @@ $page_scripts = $page_scripts ?? '';
     </ul>
     <p class="footer-copy">
       OpenChronology is an open standard published under the Creative Commons Attribution 4.0 International License.
-      The 1000 Year Project is an anchor project of OpenChronology &#8212;
-      <a href="https://1000yearproject.org" target="_blank" rel="noopener" style="color:rgba(255,255,255,0.4)">1000yearproject.org</a>
     </p>
   </div>
 </footer>

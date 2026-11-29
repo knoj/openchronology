@@ -1,7 +1,7 @@
 {
   "meta": {
     "schema_version": "0.3",
-    "canonical_url": "https://1000yearproject.org/events/fall-of-constantinople-1453.chron",
+    "canonical_url": "https://openchronology.org/examples/events/fall-of-constantinople-1453.chron",
     "author": "OpenChronology Working Group",
     "license": "CC-BY-4.0",
     "generator": "OpenChronology Author — Hand-authored example",
@@ -22,7 +22,7 @@
       "date_label": "May 29, 1453",
       "tags": [
         "byzantine-empire", "ottoman-empire", "medieval", "war", "siege",
-        "religion", "europe", "middle-east", "renaissance", "1000-year-project"
+        "religion", "europe", "middle-east", "renaissance"
       ],
       "sources": [
         {

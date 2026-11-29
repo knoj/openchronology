@@ -119,9 +119,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     </ul>
 
     <div class="section-body" style="margin-top:36px;">
-      <p>OpenChronology is anchored by the
-        <a href="https://1000yearproject.org" target="_blank" rel="noopener">1000 Year Project</a>
-        but designed for universal use &#8212; history, fiction, science, project management,
+      <p>OpenChronology is designed for universal use: history, fiction, science, project management,
         or any domain that needs structured, portable chronological data. The Working Group
         welcomes participants from all of these communities.</p>
     </div>

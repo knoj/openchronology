@@ -346,7 +346,6 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
       <div class="hero-actions animate-fade-up delay-4">
         <a href="specification.php" class="btn btn--blue">Read the Specification</a>
         <a href="https://schemas.openchronology.org" class="btn btn--secondary">Schema Registry</a>
-        <a href="https://1000yearproject.org" class="btn btn--secondary">The 1000 Year Project</a>
       </div>
     </div>
   </header>
@@ -375,7 +374,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <div class="tl-dot active"></div>
       </div>
       <div class="tl-item">
-        <div class="tl-label">3026<br>Redwood falls</div>
+        <div class="tl-label">2069<br>Apollo 11 centennial</div>
         <div class="tl-dot future"></div>
       </div>
     </div>
@@ -523,7 +522,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
           </span>
           <div class="case-title">Scientists &amp; Naturalists</div>
           <p class="case-body">Environmental sensors, biological observations, and geological records spanning
-            timescales from milliseconds to millennia. The founding anchor: a single redwood tree,
+            timescales from milliseconds to millennia, down to a single tree
             documented across a thousand years.</p>
           <div class="case-example">→ Soil moisture: 34.2% — Tuesday, May 4, 2026, 06:14:22 UTC</div>
         </div>
