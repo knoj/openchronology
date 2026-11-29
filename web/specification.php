@@ -59,7 +59,7 @@ $page_head  = '
     .toc-list .toc-sub { list-style: none; }
     .toc-list .toc-sub a {
       font-size: 10.5px; padding-left: 0.8rem;
-      color: var(--ink-faint);
+      color: var(--ink-muted);
     }
     .toc-list .toc-sub a.active {
       color: var(--blue-dim); border-left-color: var(--blue-dim);

@@ -214,13 +214,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <li><a href="#design" class="active">Design Principles</a></li>
         <div class="toc-divider"></div>
         <li><a href="#tables">Core Tables</a></li>
-        <li><a href="#t-packages" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">packages</a></li>
-        <li><a href="#t-events"   style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">events</a></li>
-        <li><a href="#t-relations" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">event_relations</a></li>
-        <li><a href="#t-metrics"  style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">event_metrics</a></li>
-        <li><a href="#t-media"    style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">event_media</a></li>
-        <li><a href="#t-calendars" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">calendars</a></li>
-        <li><a href="#t-universes" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-faint);">universes</a></li>
+        <li><a href="#t-packages" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">packages</a></li>
+        <li><a href="#t-events"   style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">events</a></li>
+        <li><a href="#t-relations" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">event_relations</a></li>
+        <li><a href="#t-metrics"  style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">event_metrics</a></li>
+        <li><a href="#t-media"    style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">event_media</a></li>
+        <li><a href="#t-calendars" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">calendars</a></li>
+        <li><a href="#t-universes" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">universes</a></li>
         <div class="toc-divider"></div>
         <li><a href="#queries">Example Queries</a></li>
       </ul>
