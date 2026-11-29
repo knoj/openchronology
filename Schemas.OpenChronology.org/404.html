@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Not Found · OpenChronology Schema Registry</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- ── Navigation ─────────────────────────── -->
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="https://openchronology.org" class="nav-brand">
+        <span class="nav-brand-dot"></span>
+        OpenChronology
+      </a>
+      <ul class="nav-links">
+        <li><a href="https://openchronology.org/specification.php">Specification</a></li>
+        <li><a href="/">Schemas</a></li>
+        <li><a href="https://openchronology.org/libraries.php">Libraries</a></li>
+        <li><a href="https://openchronology.org/working-group.php">Working Group</a></li>
+        <li><a href="https://openchronology.org/ai-guide.php">AI Guide</a></li>
+        <li><a href="https://chronology.studio" target="_blank" rel="noopener" class="nav-studio-link">Chronology Studio &#8594;</a></li>
+      </ul>
+      <span class="spec-badge spec-badge--draft" style="margin-left:8px;">v0.3 Pre-Release</span>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="3" y1="6"  x2="17" y2="6"/>
+          <line x1="3" y1="10" x2="17" y2="10"/>
+          <line x1="3" y1="14" x2="17" y2="14"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <div class="page-header page-header--hero">
+    <div class="page-wrap" style="max-width:var(--wrap-wide); margin:0 auto; padding:0 var(--space-lg);">
+      <div class="page-eyebrow">404</div>
+      <h1 class="page-title">Schema not found</h1>
+      <p class="page-lead">Nothing is published at this address.  Schemas live under a version folder, for example <code>/v0.3/core.schema.json</code>, and <code>/latest/</code> always points at the current version.</p>
+    </div>
+  </div>
+
+  <main class="page-body" id="main">
+    <section class="section">
+      <div class="section-body">
+        <p>Try one of these instead:</p>
+        <ul>
+          <li><a href="/">Schema Registry home</a></li>
+          <li><a href="/index.json">Registry index (index.json)</a></li>
+          <li><a href="/latest/">Latest version index</a></li>
+          <li><a href="https://openchronology.org/specification.php">Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">
+          <span class="footer-brand-dot"></span>
+          OpenChronology
+        </div>
+        <div class="footer-tagline">Schema Registry</div>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://openchronology.org">openchronology.org</a></li>
+        <li><a href="https://openchronology.org/specification.php">Specification</a></li>
+        <li><a href="https://github.com/knoj/openchronology">GitHub</a></li>
+      </ul>
+      <div class="footer-copy">v0.3 Pre-Release · CC-BY-4.0</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinks  = document.querySelector('.nav-links');
+    if (navToggle) {
+      navToggle.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('is-open');
+        navToggle.setAttribute('aria-expanded', open);
+      });
+      document.addEventListener('click', e => {
+        if (!e.target.closest('.site-nav')) {
+          navLinks.classList.remove('is-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

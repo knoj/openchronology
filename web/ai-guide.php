@@ -94,13 +94,13 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
           <line x1="674" y1="120" x2="674" y2="129" stroke="#bec8da" stroke-width="1"/>
 
           <!-- Date labels -->
-          <text x="56"  y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1789</text>
-          <text x="156" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1820</text>
-          <text x="260" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1850</text>
-          <text x="370" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1880</text>
-          <text x="446" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1900</text>
-          <text x="560" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1930</text>
-          <text x="674" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#8a96a8">1960</text>
+          <text x="56"  y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1789</text>
+          <text x="156" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1820</text>
+          <text x="260" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1850</text>
+          <text x="370" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1880</text>
+          <text x="446" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1900</text>
+          <text x="560" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1930</text>
+          <text x="674" y="143" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="9" fill="#5f6b80">1960</text>
 
           <!-- Event 1: French Revolution — above, sig 900 -->
           <line x1="56" y1="124" x2="56" y2="56" stroke="#1a3a5c" stroke-width="1.5"/>
@@ -114,21 +114,21 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
           <circle cx="96" cy="124" r="5.5" fill="#2a5080"/>
           <circle cx="96" cy="124" r="2.5" fill="#fff"/>
           <text x="96" y="182" text-anchor="middle" font-family="'Source Serif 4',serif" font-size="10.5" fill="#2a5080" font-style="italic">Napoleonic Wars</text>
-          <text x="96" y="192" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#8a96a8">sig 800</text>
+          <text x="96" y="192" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#5f6b80">sig 800</text>
 
           <!-- Event 3: Great Exhibition — above, sig 500 -->
           <line x1="238" y1="124" x2="238" y2="74" stroke="#2e6fac" stroke-width="1.2"/>
           <circle cx="238" cy="124" r="4.5" fill="#2e6fac"/>
           <circle cx="238" cy="124" r="2"   fill="#fff"/>
           <text x="238" y="66"  text-anchor="middle" font-family="'Source Serif 4',serif" font-size="10.5" fill="#2e6fac" font-style="italic">Great Exhibition</text>
-          <text x="238" y="77"  text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#8a96a8">sig 500</text>
+          <text x="238" y="77"  text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#5f6b80">sig 500</text>
 
           <!-- Event 4: Origin of Species — below, sig 700 -->
           <line x1="306" y1="124" x2="306" y2="170" stroke="#1e5090" stroke-width="1.2"/>
           <circle cx="306" cy="124" r="5" fill="#1e5090"/>
           <circle cx="306" cy="124" r="2.5" fill="#fff"/>
           <text x="314" y="180" text-anchor="start"  font-family="'Source Serif 4',serif" font-size="10.5" fill="#1e5090" font-style="italic">Origin of Species</text>
-          <text x="306" y="191" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#8a96a8">sig 700</text>
+          <text x="306" y="191" text-anchor="middle" font-family="'JetBrains Mono',monospace" font-size="8" fill="#5f6b80">sig 700</text>
 
           <!-- Event 5: WWI — above, sig 950 -->
           <line x1="490" y1="124" x2="490" y2="50" stroke="#1a3a5c" stroke-width="1.8"/>
@@ -146,12 +146,12 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
 
           <!-- Legend -->
           <circle cx="36"  cy="164" r="7"   fill="#1a3a5c"/>
-          <text   x="48"  y="168" font-family="'DM Sans',sans-serif" font-size="9" fill="#8a96a8">high significance</text>
+          <text   x="48"  y="168" font-family="'DM Sans',sans-serif" font-size="9" fill="#5f6b80">high significance</text>
           <circle cx="140" cy="164" r="4.5" fill="#2e6fac"/>
-          <text   x="150" y="168" font-family="'DM Sans',sans-serif" font-size="9" fill="#8a96a8">medium</text>
+          <text   x="150" y="168" font-family="'DM Sans',sans-serif" font-size="9" fill="#5f6b80">medium</text>
           <rect   x="204" y="159" width="20" height="9" rx="2"
                   fill="#2e6fac" fill-opacity="0.1" stroke="#2e6fac" stroke-width="0.5" stroke-opacity="0.4"/>
-          <text   x="229" y="168" font-family="'DM Sans',sans-serif" font-size="9" fill="#8a96a8">era / span</text>
+          <text   x="229" y="168" font-family="'DM Sans',sans-serif" font-size="9" fill="#5f6b80">era / span</text>
         </svg>
       </div>
     </div>
@@ -178,7 +178,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
           <div class="context-block-title" id="cb-title">OpenChronology v<?= OC_VER ?> &#8212; AI Context Block</div>
           <div class="context-block-meta">~2,200 tokens &nbsp;&#183;&nbsp; Works with ChatGPT, Claude, Gemini, and others</div>
         </div>
-        <button class="copy-btn" id="copyBtn" onclick="copyContextBlock()" aria-label="Copy context block to clipboard">
+        <button class="copy-btn" id="copyBtn" onclick="copyContextBlock()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>

@@ -69,7 +69,7 @@ a                      { color: inherit; }
   --ink:            #1a1f2a;
   --ink-mid:        #3a4252;
   --ink-soft:       #5a6478;
-  --ink-muted:      #8a96a8;
+  --ink-muted:      #5f6b80;  /* was #8a96a8; darkened to meet WCAG AA 4.5:1 on all surfaces */
   --ink-faint:      #b8c0cc;
 
   /* Surface scale */
@@ -188,6 +188,9 @@ pre code {
   font-size: inherit;
   color: inherit;
 }
+
+/* Long inline code (URLs, paths) must wrap instead of widening the page on mobile */
+:not(pre) > code { overflow-wrap: anywhere; }
 
 hr {
   border: none;

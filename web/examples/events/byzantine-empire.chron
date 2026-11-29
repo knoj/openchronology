@@ -1,1 +1,67 @@
-{"meta":{"spec_version":"0.3","created":"2025-01-01T00:00:00Z","author":"OpenChronology Demo"},"event":{"id":"byzantine-empire","type":"era","content":{"title":"Byzantine Empire","date_label":"395 CE – 1453 CE","description":"The **Byzantine Empire** — the eastern continuation of the Roman Empire — survived for over a thousand years after the western half collapsed. At its height under Justinian I (527–565), it reconquered much of the Mediterranean world and produced the **Hagia Sophia** and the Justinian Code.\n\nConstantinople served as the wealthiest and most sophisticated city in Europe throughout much of the medieval period. The empire preserved Greco-Roman knowledge, transmitted classical culture to the Islamic world and Renaissance Italy, and defined Eastern Orthodox Christianity.\n\nIts fall to the Ottoman Turks in **1453** is traditionally used to mark the end of the Middle Ages.","description_format":"markdown","tags":["byzantine","roman","constantinople","orthodox","eastern-church"],"sources":[{"title":"Byzantine Empire — Encyclopedia Britannica","url":"https://www.britannica.com/place/Byzantine-Empire"}]},"temporal":{"calendar":"gregorian","start_value":"395","end_value":"1453","precision":"year"},"significance":{"value":930,"temporal_scope":"centuries","geographic_scope":"europe-middle-east"}}}
+{
+  "meta": {
+    "schema_version": "0.3",
+    "canonical_url": "https://openchronology.org/examples/events/byzantine-empire.chron",
+    "author": "OpenChronology Working Group",
+    "license": "CC-BY-4.0",
+    "generator": "OpenChronology Author — Hand-authored example",
+    "$schema": "https://schemas.openchronology.org/v0.3/full.schema.json"
+  },
+  "definitions": {
+    "universes": {
+      "real": {
+        "type": "builtin"
+      }
+    },
+    "calendars": {
+      "gregorian": {
+        "type": "builtin"
+      }
+    },
+    "bodies": {
+      "earth": {
+        "type": "builtin"
+      }
+    }
+  },
+  "event": {
+    "id": "44ced412-10a3-5ebb-b472-a0f21fd5af92",
+    "type": "era",
+    "content": {
+      "title": "Byzantine Empire",
+      "date_label": "395 CE – 1453 CE",
+      "description": "The **Byzantine Empire** — the eastern continuation of the Roman Empire — survived for over a thousand years after the western half collapsed. At its height under Justinian I (527–565), it reconquered much of the Mediterranean world and produced the **Hagia Sophia** and the Justinian Code.\n\nConstantinople served as the wealthiest and most sophisticated city in Europe throughout much of the medieval period. The empire preserved Greco-Roman knowledge, transmitted classical culture to the Islamic world and Renaissance Italy, and defined Eastern Orthodox Christianity.\n\nIts fall to the Ottoman Turks in **1453** is traditionally used to mark the end of the Middle Ages.",
+      "description_format": "markdown",
+      "tags": [
+        "byzantine",
+        "roman",
+        "constantinople",
+        "orthodox",
+        "eastern-church"
+      ],
+      "sources": [
+        {
+          "url": "https://www.britannica.com/place/Byzantine-Empire",
+          "title": "Byzantine Empire — Encyclopedia Britannica",
+          "type": "reference"
+        }
+      ]
+    },
+    "temporal": {
+      "universe": "real",
+      "calendar": "gregorian",
+      "start_value": "0395",
+      "end_value": "1453",
+      "precision": "year"
+    },
+    "spatial": {
+      "body": "earth",
+      "custom_region": "Europe and the Middle East"
+    },
+    "significance": {
+      "value": 930,
+      "temporal_scope": "centennial",
+      "geographic_scope": "continental"
+    }
+  }
+}

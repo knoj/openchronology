@@ -6,6 +6,7 @@
  *   $page_title  — full <title> string, e.g. "Specification — OpenChronology"
  *   $page_desc   — meta description and og:description
  *   $page_url    — canonical URL, e.g. "https://openchronology.org/specification.php"
+ *                  (set to '' on error pages: no canonical or og:url is emitted)
  *
  * Optional variables:
  *   $active_nav  — nav key to mark as active:
@@ -44,9 +45,16 @@ function _oc_nav_class(string $key, string $active): string {
 <meta name="description" content="<?= htmlspecialchars($page_desc) ?>">
 <meta property="og:title"       content="<?= htmlspecialchars($page_title) ?>">
 <meta property="og:description" content="<?= htmlspecialchars($page_desc) ?>">
+<?php if (!empty($page_url)): ?>
 <meta property="og:url"         content="<?= htmlspecialchars($page_url) ?>">
+<?php endif; ?>
 <meta property="og:type"        content="website">
+<?php if (!empty($page_url)): ?>
 <link rel="canonical" href="<?= htmlspecialchars($page_url) ?>">
+<?php endif; ?>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">

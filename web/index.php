@@ -92,11 +92,11 @@ $page_head  = '
       max-width: 760px;
       margin: 0 auto 12px;
     }
-    .insight-quote em { font-style: italic; color: rgba(255,255,255,0.58); }
+    .insight-quote em { font-style: italic; color: rgba(255,255,255,0.70); }
     .insight-source {
       font-family: var(--font-mono);
       font-size: 11px; letter-spacing: 0.1em;
-      color: rgba(255,255,255,0.30);
+      color: rgba(255,255,255,0.68);
     }
 
     /* ─── Section paddings ─────────────────── */
@@ -271,6 +271,7 @@ $page_head  = '
     .schema-title { font-size: 14px; font-weight: 600; color: var(--navy); margin-bottom: 6px; }
     .schema-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 0; }
     .registry-url {
+      max-width: 100%; overflow-wrap: anywhere;
       font-family: var(--font-mono);
       font-size: 13px; color: var(--blue);
       text-decoration: none;
@@ -297,10 +298,10 @@ $page_head  = '
     }
     .stat-label {
       font-size: 12px; font-weight: 600;
-      color: rgba(255,255,255,0.52);
+      color: rgba(255,255,255,0.62);
       letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 5px;
     }
-    .stat-sub { font-size: 12px; color: rgba(255,255,255,0.28); }
+    .stat-sub { font-size: 12px; color: rgba(255,255,255,0.58); }
 
     /* ─── Responsive ───────────────────────── */
     @media (max-width: 900px) {

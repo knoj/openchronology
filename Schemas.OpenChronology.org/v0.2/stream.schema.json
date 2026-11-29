@@ -138,7 +138,5 @@
 
   },
 
-  "$defs": {
-    "$comment": "Stream event records are not defined here — they are validated against core.schema.json or full.schema.json. A stream event record is a flat object with record_type:'event' plus all fields from the .chron event block (id, type, content, temporal, spatial, etc.), without the meta or definitions wrapper. The record_type field is the only addition required by the stream format."
-  }
+  "$comment": "Stream event records are not defined here — they are validated against core.schema.json or full.schema.json. A stream event record is a flat object with record_type:'event' plus all fields from the .chron event block (id, type, content, temporal, spatial, etc.), without the meta or definitions wrapper. The record_type field is the only addition required by the stream format."
 }

@@ -2,7 +2,7 @@
 http_response_code(404);
 $page_title = 'Page Not Found — OpenChronology';
 $page_desc  = 'This page could not be found on openchronology.org.';
-$page_url   = 'https://openchronology.org/404.php';
+$page_url   = '';  // error page: no canonical
 $active_nav = '';
 $page_head  = '<meta name="robots" content="noindex">';
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';

@@ -1,1 +1,66 @@
-{"meta":{"spec_version":"0.3","created":"2025-01-01T00:00:00Z","author":"OpenChronology Demo"},"event":{"id":"medieval-era","type":"era","content":{"title":"The Middle Ages","date_label":"476 CE – 1500 CE","description":"The **Middle Ages** span from the fall of the Western Roman Empire in 476 CE to the dawn of the Renaissance around 1500 CE — roughly a thousand years of European history shaped by feudalism, the Catholic Church, dynastic conflict, plague, and the slow emergence of modernity.\n\nThe period is conventionally divided into the Early Middle Ages (476–1000), the High Middle Ages (1000–1300), and the Late Middle Ages (1300–1500). Each phase brought distinctive political structures, cultural achievements, and catastrophes that collectively forged the foundations of the modern West.","description_format":"markdown","tags":["medieval","europe","history","periodization"],"sources":[{"title":"The Middle Ages — Encyclopedia Britannica","url":"https://www.britannica.com/event/Middle-Ages"}]},"temporal":{"calendar":"gregorian","start_value":"476","end_value":"1500","precision":"year"},"significance":{"value":980,"temporal_scope":"centuries","geographic_scope":"europe"}}}
+{
+  "meta": {
+    "schema_version": "0.3",
+    "canonical_url": "https://openchronology.org/examples/events/medieval-era.chron",
+    "author": "OpenChronology Working Group",
+    "license": "CC-BY-4.0",
+    "generator": "OpenChronology Author — Hand-authored example",
+    "$schema": "https://schemas.openchronology.org/v0.3/full.schema.json"
+  },
+  "definitions": {
+    "universes": {
+      "real": {
+        "type": "builtin"
+      }
+    },
+    "calendars": {
+      "gregorian": {
+        "type": "builtin"
+      }
+    },
+    "bodies": {
+      "earth": {
+        "type": "builtin"
+      }
+    }
+  },
+  "event": {
+    "id": "10517c56-3554-58e5-83ca-cdeecffb7c7f",
+    "type": "era",
+    "content": {
+      "title": "The Middle Ages",
+      "date_label": "476 CE – 1500 CE",
+      "description": "The **Middle Ages** span from the fall of the Western Roman Empire in 476 CE to the dawn of the Renaissance around 1500 CE — roughly a thousand years of European history shaped by feudalism, the Catholic Church, dynastic conflict, plague, and the slow emergence of modernity.\n\nThe period is conventionally divided into the Early Middle Ages (476–1000), the High Middle Ages (1000–1300), and the Late Middle Ages (1300–1500). Each phase brought distinctive political structures, cultural achievements, and catastrophes that collectively forged the foundations of the modern West.",
+      "description_format": "markdown",
+      "tags": [
+        "medieval",
+        "europe",
+        "history",
+        "periodization"
+      ],
+      "sources": [
+        {
+          "url": "https://www.britannica.com/event/Middle-Ages",
+          "title": "The Middle Ages — Encyclopedia Britannica",
+          "type": "reference"
+        }
+      ]
+    },
+    "temporal": {
+      "universe": "real",
+      "calendar": "gregorian",
+      "start_value": "0476",
+      "end_value": "1500",
+      "precision": "year"
+    },
+    "spatial": {
+      "body": "earth",
+      "custom_region": "Europe"
+    },
+    "significance": {
+      "value": 980,
+      "temporal_scope": "centennial",
+      "geographic_scope": "continental"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": "0.3",
-  "updated": "2026-05-11",
+  "updated": "2026-11-29",
   "base_url": "https://openchronology.org/examples/events/",
   "events": [
     "apollo-11-moon-landing.chron",

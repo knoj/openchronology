@@ -1,1 +1,67 @@
-{"meta":{"spec_version":"0.3","created":"2025-01-01T00:00:00Z","author":"OpenChronology Demo"},"event":{"id":"holy-roman-empire","type":"era","content":{"title":"Holy Roman Empire","date_label":"962 CE – 1806 CE","description":"Founded when **Pope John XII crowned Otto I** as emperor in 962 CE, the Holy Roman Empire was a complex of territories in central Europe, nominally under the authority of a Holy Roman Emperor elected by powerful princes.\n\nVoltaire famously observed it was *\"neither holy, nor Roman, nor an empire\"* — an apt description of its famously decentralized structure, constant tension between papal and imperial authority, and failure to consolidate into a unified state in the way that France and England did.\n\nDespite its structural paradoxes, it was the dominant political framework of central Europe for over eight centuries, encompassing modern Germany, Austria, Switzerland, the Czech Republic, and parts of France and Italy.","description_format":"markdown","tags":["holy-roman-empire","germany","papacy","medieval","feudalism"],"sources":[{"title":"Holy Roman Empire — Encyclopedia Britannica","url":"https://www.britannica.com/place/Holy-Roman-Empire"}]},"temporal":{"calendar":"gregorian","start_value":"962","end_value":"1806","precision":"year"},"significance":{"value":900,"temporal_scope":"centuries","geographic_scope":"central-europe"}}}
+{
+  "meta": {
+    "schema_version": "0.3",
+    "canonical_url": "https://openchronology.org/examples/events/holy-roman-empire.chron",
+    "author": "OpenChronology Working Group",
+    "license": "CC-BY-4.0",
+    "generator": "OpenChronology Author — Hand-authored example",
+    "$schema": "https://schemas.openchronology.org/v0.3/full.schema.json"
+  },
+  "definitions": {
+    "universes": {
+      "real": {
+        "type": "builtin"
+      }
+    },
+    "calendars": {
+      "gregorian": {
+        "type": "builtin"
+      }
+    },
+    "bodies": {
+      "earth": {
+        "type": "builtin"
+      }
+    }
+  },
+  "event": {
+    "id": "c0ae6488-33fa-52ab-acf1-9dcabfa29f96",
+    "type": "era",
+    "content": {
+      "title": "Holy Roman Empire",
+      "date_label": "962 CE – 1806 CE",
+      "description": "Founded when **Pope John XII crowned Otto I** as emperor in 962 CE, the Holy Roman Empire was a complex of territories in central Europe, nominally under the authority of a Holy Roman Emperor elected by powerful princes.\n\nVoltaire famously observed it was *\"neither holy, nor Roman, nor an empire\"* — an apt description of its famously decentralized structure, constant tension between papal and imperial authority, and failure to consolidate into a unified state in the way that France and England did.\n\nDespite its structural paradoxes, it was the dominant political framework of central Europe for over eight centuries, encompassing modern Germany, Austria, Switzerland, the Czech Republic, and parts of France and Italy.",
+      "description_format": "markdown",
+      "tags": [
+        "holy-roman-empire",
+        "germany",
+        "papacy",
+        "medieval",
+        "feudalism"
+      ],
+      "sources": [
+        {
+          "url": "https://www.britannica.com/place/Holy-Roman-Empire",
+          "title": "Holy Roman Empire — Encyclopedia Britannica",
+          "type": "reference"
+        }
+      ]
+    },
+    "temporal": {
+      "universe": "real",
+      "calendar": "gregorian",
+      "start_value": "0962",
+      "end_value": "1806",
+      "precision": "year"
+    },
+    "spatial": {
+      "body": "earth",
+      "custom_region": "Central Europe"
+    },
+    "significance": {
+      "value": 900,
+      "temporal_scope": "centennial",
+      "geographic_scope": "continental"
+    }
+  }
+}
