@@ -12,6 +12,8 @@
  *   $active_nav  — nav key to mark as active:
  *                  'specification' | 'libraries' | 'working-group' | 'ai-guide'
  *                  (external links and brand are never marked active)
+ *   $page_image  — absolute URL of a 1200x630 link-preview image
+ *                  (default: /img/og-openchronology.png)
  *   $page_head   — raw HTML injected inside <head> before </head>
  *                  (use for page-specific <style> blocks or preloads)
  *
@@ -30,6 +32,7 @@ require_once __DIR__ . '/version.php';
 
 $active_nav = $active_nav ?? '';
 $page_head  = $page_head  ?? '';
+$page_image = $page_image ?? 'https://openchronology.org/img/og-openchronology.png';
 
 // Determine active class for each nav item
 function _oc_nav_class(string $key, string $active): string {
@@ -49,6 +52,12 @@ function _oc_nav_class(string $key, string $active): string {
 <meta property="og:url"         content="<?= htmlspecialchars($page_url) ?>">
 <?php endif; ?>
 <meta property="og:type"        content="website">
+<meta property="og:site_name"   content="OpenChronology">
+<meta property="og:image"       content="<?= htmlspecialchars($page_image) ?>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt"   content="OpenChronology: one language for every moment in time. An open standard for storing, sharing, and visualizing chronological data.">
+<meta name="twitter:card"       content="summary_large_image">
 <?php if (!empty($page_url)): ?>
 <link rel="canonical" href="<?= htmlspecialchars($page_url) ?>">
 <?php endif; ?>
