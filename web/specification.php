@@ -394,8 +394,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
       <!-- Title block -->
       <div class="spec-title-block" id="intro">
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/spec-versions.php'; ?>
-        <div class="spec-eyebrow">OpenChronology Specification</div>
-        <h1 class="spec-title">Version 0.3</h1>
+        <div class="spec-eyebrow">Open Standard</div>
+        <h1 class="spec-title">OpenChronology Specification v0.3</h1>
         <p class="spec-subtitle">Pre-Release Draft — May 2026</p>
         <div class="spec-meta-grid">
           <div class="spec-meta-item">

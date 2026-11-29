@@ -33,7 +33,7 @@ $page_scripts = $page_scripts ?? '';
       <li><a href="/working-group.php">Working Group</a></li>
       <li><a href="/ai-guide.php">AI Guide</a></li>
       <li><a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a></li>
-      <!-- <li><a href="https://github.com/knoj/openchronology" target="_blank" rel="noopener">GitHub</a></li> -->
+      <li><a href="https://github.com/knoj/openchronology" target="_blank" rel="noopener">GitHub</a></li>
     </ul>
     <p class="footer-copy">
       OpenChronology is an open standard published under the Creative Commons Attribution 4.0 International License.

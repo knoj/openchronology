@@ -1,5 +1,5 @@
 <?php
-$page_title = 'OpenChronology, an open timeline and event standard — OpenChronology';
+$page_title = 'OpenChronology: an open standard for timeline and event data';
 $page_desc  = 'OpenChronology is an open timeline and event standard supporting real-world time and location as well as fictional universes and calendars.';
 $page_url   = 'https://openchronology.org/';
 $active_nav = '';

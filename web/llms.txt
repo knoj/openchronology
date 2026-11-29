@@ -19,8 +19,8 @@ The current spec version is listed in the machine-readable registry index. Alway
 
 ## Tools
 
-- [Chronology Studio: authoring, validation, conversion, viewers](https://chronology.studio/)
-- [Validator](https://chronology.studio/tools/validator.php)
+- Validate files with any JSON Schema (draft 2020-12) validator, such as [AJV](https://ajv.js.org/) or the [Chronology Studio validator](https://chronology.studio/tools/validator.php), using the schemas linked above.
+- [Chronology Studio: a free demonstration toolset for authoring, converting, and viewing files](https://chronology.studio/)
 
 ## Optional
 
