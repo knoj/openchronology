@@ -1,4 +1,0 @@
-# schema.openchronology.org (singular): permanent redirect to the real registry.
-# Upload this as the only file in the schema.openchronology.org document root.
-RewriteEngine On
-RewriteRule ^(.*)$ https://schemas.openchronology.org/$1 [R=301,L]
