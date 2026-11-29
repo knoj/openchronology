@@ -71,6 +71,7 @@ function _oc_nav_class(string $key, string $active): string {
 <?= $page_head ?>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- ═══ NAV ═══════════════════════════════════════════════════════════════ -->
 <nav class="site-nav" aria-label="Site navigation">

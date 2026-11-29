@@ -325,6 +325,7 @@ $page_head  = '
 </style>';
 include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
 ?>
+<main id="main">
 
 
 
@@ -742,5 +743,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     </div>
   </div>
 
+
+</main>
 
 <?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/footer.php'; ?>

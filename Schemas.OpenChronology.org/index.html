@@ -262,6 +262,7 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ── Navigation ─────────────────────────── -->
   <nav class="site-nav">
@@ -288,6 +289,8 @@
       </button>
     </div>
   </nav>
+
+  <main id="main">
 
   <!-- ── Hero ───────────────────────────────── -->
   <div class="page-header page-header--hero">
@@ -571,6 +574,8 @@
   </section>
 
   <!-- ── Footer ─────────────────────────────── -->
+  </main>
+
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
@@ -590,6 +595,28 @@
   </footer>
 
   <script>
+    // ── Keyboard access to scrollable regions (WCAG 2.1.1) ─────────────────────
+    // Tables and code blocks that scroll sideways get tabindex="0" so keyboard
+    // users can scroll them; the attribute is removed again when they stop scrolling.
+    (function () {
+      var sel = 'pre, .table-wrap, .spec-table-wrap, .vocab-table-wrap';
+      function update() {
+        document.querySelectorAll(sel).forEach(function (el) {
+          var scrolls = el.scrollWidth > el.clientWidth + 1;
+          if (scrolls && !el.hasAttribute('tabindex')) {
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('data-oc-scroll', '');
+          } else if (!scrolls && el.hasAttribute('data-oc-scroll')) {
+            el.removeAttribute('tabindex');
+            el.removeAttribute('data-oc-scroll');
+          }
+        });
+      }
+      document.addEventListener('DOMContentLoaded', update);
+      window.addEventListener('load', update);
+      window.addEventListener('resize', update);
+    })();
+
     // Mobile nav toggle
     const navToggle = document.querySelector('.nav-toggle');
     const navLinks  = document.querySelector('.nav-links');

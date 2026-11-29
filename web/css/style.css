@@ -1309,3 +1309,28 @@ pre code {
   pre { padding: 14px 16px; }
   pre code { font-size: 12px; }
 }
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Accessibility helpers (2026-11-29)
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 10px 16px;
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+.skip-link:focus { left: 16px; top: 12px; outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Scrollable tables and code blocks made keyboard-focusable by script */
+[data-oc-scroll]:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* AI Guide context block: visible focus (its outline was turned off) */
+.context-block-text:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }

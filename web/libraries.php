@@ -97,7 +97,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
       </div>
       <div>
         <strong>openchronology.js</strong> — JavaScript / Browser &amp; Node.js<br>
-        <span style="opacity:0.8">The official reference parser, hosted at
+        <span style="color: var(--ink-soft)">The official reference parser, hosted at
         <a href="https://openchronology.org/src/openchronology.js" target="_blank" rel="noopener"><code>openchronology.org/src/openchronology.js</code></a>.
         ESM module. Covers <code>parse</code>, <code>validate</code>, <code>create</code>, and <code>render</code>
         (rendering is shown in <a href="#implementations">Chronology Studio</a>, a free demonstration toolset).
@@ -130,7 +130,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
       </div>
       <div>
         <strong><a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a></strong> (Web / Browser)<br>
-        <span style="opacity:0.8">A free demonstration toolset for the standard: authors for events, calendars,
+        <span style="color: var(--ink-soft)">A free demonstration toolset for the standard: authors for events, calendars,
         and universes; a validator and upgrader; a format converter; a package builder; and four timeline viewers.
         Runs entirely in the browser, and no files are uploaded.</span>
         <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">

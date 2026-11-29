@@ -68,10 +68,12 @@ $page_head  = '
       color: var(--blue-dim); border-left-color: var(--blue-dim);
       padding-left: 1.4rem;
     }
-    .toc-divider {
+    .toc-divider,
+    .toc-list > li.toc-group::before {
       height: 1px; background: var(--border);
       margin: 0.7rem 0.5rem 0.7rem 0;
     }
+    .toc-list > li.toc-group::before { content: ""; display: block; }
     .toc-download {
       margin-top: 1.5rem; padding-top: 1.2rem;
       border-top: 1px solid var(--border);
@@ -326,30 +328,26 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     <nav class="sidebar" aria-label="Table of contents">
       <div class="toc-header">Contents</div>
       <ul class="toc-list" id="toc">
-        <li><a href="#intro" class="active">Introduction</a></li>
+        <li><a href="#intro" class="active">Introduction</a>
         <ul class="toc-sub">
           <li><a href="#s1-1">Document-Per-Event Model</a></li>
           <li><a href="#s1-2">File Family</a></li>
           <li><a href="#s1-3">Founding Motivation</a></li>
-        </ul>
-        <div class="toc-divider"></div>
-        <li><a href="#s2">File Format</a></li>
+        </ul></li>
+        <li class="toc-group"><a href="#s2">File Format</a>
         <ul class="toc-sub">
           <li><a href="#s2-1">Reference Resolution</a></li>
           <li><a href="#s2-2">Date Value Formatting</a></li>
           <li><a href="#s2-3">Schema Version Compatibility</a></li>
-        </ul>
-        <div class="toc-divider"></div>
-        <li><a href="#s3">The .chron Event File</a></li>
+        </ul></li>
+        <li class="toc-group"><a href="#s3">The .chron Event File</a>
         <ul class="toc-sub">
           <li><a href="#s3-1">The meta Block</a></li>
           <li><a href="#s3-2">The definitions Block</a></li>
-        </ul>
-        <div class="toc-divider"></div>
-        <li><a href="#s4">The .chroncal File</a></li>
+        </ul></li>
+        <li class="toc-group"><a href="#s4">The .chroncal File</a></li>
         <li><a href="#s5">The .chronverse File</a></li>
-        <div class="toc-divider"></div>
-        <li><a href="#s6">The Event Object</a></li>
+        <li class="toc-group"><a href="#s6">The Event Object</a>
         <ul class="toc-sub">
           <li><a href="#s6-1">Content &amp; Localization</a></li>
           <li><a href="#s6-2">The sources Array</a></li>
@@ -361,23 +359,20 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
           <li><a href="#s6-9">Recurrence</a></li>
           <li><a href="#s6-10">Tombstone Events</a></li>
           <li><a href="#s6-11">Deprecated Events</a></li>
-        </ul>
-        <div class="toc-divider"></div>
-        <li><a href="#s7">Implementation Guidelines</a></li>
-        <li><a href="#s8">Transport &amp; Storage</a></li>
+        </ul></li>
+        <li class="toc-group"><a href="#s7">Implementation Guidelines</a></li>
+        <li><a href="#s8">Transport &amp; Storage</a>
         <ul class="toc-sub">
           <li><a href="#s8-1">Bundle Package (.chronpkg)</a></li>
           <li><a href="#s8-2">Streaming Feed (.chronstream)</a></li>
-        </ul>
-        <div class="toc-divider"></div>
-        <li><a href="#s9">Conformance</a></li>
+        </ul></li>
+        <li class="toc-group"><a href="#s9">Conformance</a>
         <ul class="toc-sub">
           <li><a href="#s9-1">RFC 2119 Key Words</a></li>
           <li><a href="#s9-2">Conformance Tiers</a></li>
           <li><a href="#s9-3">Schema Registry</a></li>
-        </ul>
-        <div class="toc-divider"></div>
-        <li><a href="#sa">Appendix A: SQL Schema</a></li>
+        </ul></li>
+        <li class="toc-group"><a href="#sa">Appendix A: SQL Schema</a></li>
         <li><a href="#sb">Appendix B: Changelog</a></li>
       </ul>
 
@@ -392,7 +387,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     </nav>
 
     <!-- ── Spec Content ──────────────────────── -->
-    <main class="spec-content">
+    <main class="spec-content" id="main">
 
       <!-- Title block -->
       <div class="spec-title-block" id="intro">

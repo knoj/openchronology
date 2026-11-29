@@ -44,6 +44,28 @@ $page_scripts = $page_scripts ?? '';
 
 <!-- ═══ SCRIPTS ═══════════════════════════════════════════════════════════ -->
 <script>
+// ── Keyboard access to scrollable regions (WCAG 2.1.1) ─────────────────────
+// Tables and code blocks that scroll sideways get tabindex="0" so keyboard
+// users can scroll them; the attribute is removed again when they stop scrolling.
+(function () {
+  var sel = 'pre, .table-wrap, .spec-table-wrap, .vocab-table-wrap';
+  function update() {
+    document.querySelectorAll(sel).forEach(function (el) {
+      var scrolls = el.scrollWidth > el.clientWidth + 1;
+      if (scrolls && !el.hasAttribute('tabindex')) {
+        el.setAttribute('tabindex', '0');
+        el.setAttribute('data-oc-scroll', '');
+      } else if (!scrolls && el.hasAttribute('data-oc-scroll')) {
+        el.removeAttribute('tabindex');
+        el.removeAttribute('data-oc-scroll');
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded', update);
+  window.addEventListener('load', update);
+  window.addEventListener('resize', update);
+})();
+
 // ── Mobile nav toggle ──────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
   var toggle = document.getElementById('navToggle');

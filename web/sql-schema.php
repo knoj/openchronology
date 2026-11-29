@@ -56,10 +56,12 @@ $page_head  = '
       border-left-color: var(--blue);
       padding-left: 0.6rem;
     }
-    .toc-divider {
+    .toc-divider,
+    .toc-list > li.toc-group::before {
       height: 1px; background: var(--border);
       margin: 0.7rem 0.5rem 0.7rem 0;
     }
+    .toc-list > li.toc-group::before { content: ""; display: block; }
     .toc-back {
       margin-top: 1.5rem; padding-top: 1.2rem;
       border-top: 1px solid var(--border);
@@ -209,8 +211,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
       <div class="toc-header">Contents</div>
       <ul class="toc-list" id="toc">
         <li><a href="#design" class="active">Design Principles</a></li>
-        <div class="toc-divider"></div>
-        <li><a href="#tables">Core Tables</a></li>
+        <li class="toc-group"><a href="#tables">Core Tables</a></li>
         <li><a href="#t-packages" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">packages</a></li>
         <li><a href="#t-events"   style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">events</a></li>
         <li><a href="#t-relations" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">event_relations</a></li>
@@ -218,8 +219,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
         <li><a href="#t-media"    style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">event_media</a></li>
         <li><a href="#t-calendars" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">calendars</a></li>
         <li><a href="#t-universes" style="padding-left:0.8rem; font-size:10.5px; color:var(--ink-muted);">universes</a></li>
-        <div class="toc-divider"></div>
-        <li><a href="#queries">Example Queries</a></li>
+        <li class="toc-group"><a href="#queries">Example Queries</a></li>
       </ul>
       <div class="toc-back">
         <a href="specification.php">
@@ -230,7 +230,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
     </nav>
 
     <!-- ── Main content ──────────────────────── -->
-    <main class="spec-content">
+    <main class="spec-content" id="main">
 
       <!-- Title block -->
       <div class="spec-title-block" id="top">
