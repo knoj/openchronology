@@ -1,4 +1,6 @@
 <?php
+$doc_version = '0.3';  // Version this page documents. RELEASE STEP: update with the page content.
+$doc_page    = 'sql';
 $page_title = 'Advisory SQL Schema — OpenChronology Specification v0.3';
 $page_desc  = 'Advisory SQL Schema for use in an OpenChronology implementation where .chron files are stored in a database.';
 $page_url   = 'https://openchronology.org/sql-schema.php';
@@ -232,6 +234,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
 
       <!-- Title block -->
       <div class="spec-title-block" id="top">
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/spec-versions.php'; ?>
         <div class="spec-eyebrow">Appendix A · OpenChronology Specification v0.3</div>
         <h1 class="spec-title">Advisory SQL Schema</h1>
         <div class="non-normative">Non-Normative</div>

@@ -35,6 +35,7 @@
       "published": "2026-05",
       "base_url": "https://schemas.openchronology.org/v0.3/",
       "index_url": "https://schemas.openchronology.org/v0.3/index.json",
+      "specification_url": "https://openchronology.org/spec/v0.3/",
       "schemas": {
         "core": "https://schemas.openchronology.org/v0.3/core.schema.json",
         "full": "https://schemas.openchronology.org/v0.3/full.schema.json",

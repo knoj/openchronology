@@ -14,11 +14,20 @@ ErrorDocument 404 /404.php
     # Old .html URLs (site moved to PHP) -> current pages
     RewriteRule ^(index|specification|sql-schema|libraries|working-group|ai-guide)\.html$ /$1.php [R=301,L]
 
-    # Spec version aliases. specification.php is always the latest version.
-    # /spec, /spec/latest, and /spec/vX.Y all land there until archived versions are published.
+    # Spec versions. specification.php (and sql-schema.php) always show the latest version.
+    # /spec and /spec/latest redirect there. /spec/vX.Y/ serves the frozen copy in
+    # web/spec/vX.Y/ (made by spec/tools/freeze_spec_pages.py); a version with no
+    # frozen copy redirects to the latest page.
     RewriteRule ^spec/?$                 /specification.php [R=302,L]
     RewriteRule ^spec/latest/?$          /specification.php [R=302,L]
-    RewriteRule ^spec/v[0-9]+\.[0-9]+/?$ /specification.php [R=302,L]
+    RewriteCond %{DOCUMENT_ROOT}/spec/$1/index.php !-f
+    RewriteRule ^spec/(v[0-9]+\.[0-9]+)(/.*)?$ /specification.php [R=302,L]
+    # Add the trailing slash so relative links on frozen pages resolve.
+    RewriteRule ^spec/(v[0-9]+\.[0-9]+)$    /spec/$1/ [R=301,L]
+    # Serve the frozen page without depending on the server's DirectoryIndex.
+    RewriteRule ^spec/(v[0-9]+\.[0-9]+)/$   /spec/$1/index.php [L]
+    RewriteCond %{DOCUMENT_ROOT}/spec/$1/sql-schema.php -f
+    RewriteRule ^spec/(v[0-9]+\.[0-9]+)/sql-schema/?$ /spec/$1/sql-schema.php [L]
 
     # Clean URLs: /specification -> specification.php (served in place, no redirect)
     RewriteCond %{REQUEST_FILENAME} !-f

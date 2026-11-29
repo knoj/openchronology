@@ -176,7 +176,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
       <div class="context-block-header">
         <div>
           <div class="context-block-title" id="cb-title">OpenChronology v<?= OC_VER ?> &#8212; AI Context Block</div>
-          <div class="context-block-meta">~900 tokens &nbsp;&#183;&nbsp; Works with ChatGPT, Claude, Gemini, and others</div>
+          <div class="context-block-meta">~2,200 tokens &nbsp;&#183;&nbsp; Works with ChatGPT, Claude, Gemini, and others</div>
         </div>
         <button class="copy-btn" id="copyBtn" onclick="copyContextBlock()" aria-label="Copy context block to clipboard">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -186,6 +186,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
           <span id="copyBtnText">Copy to clipboard</span>
         </button>
       </div>
+      <?php /* Context block must match the schemas at OC_SCHEMA_BASE. When a new schema version is released, update the field reference, worked example, and example prompts on this page (see README release steps). */ ?>
       <textarea class="context-block-text" id="contextBlock" readonly spellcheck="false"
                 aria-label="OpenChronology AI context block — select all and copy, or use the button above">OpenChronology AI Context Block, spec v<?= OC_VER ?> 
 
@@ -207,65 +208,101 @@ WHAT IS A .chron FILE
 Each .chron file stores exactly one event as JSON with a .chron extension.
 One event = one file. Files are self-contained and independently citable.
 
-MINIMUM VALID FILE  (only 3 fields are required)
+MINIMUM VALID FILE  (4 required fields: meta.schema_version, event.id, event.type, event.content.title)
 {
   "meta": { "schema_version": "<?= OC_VER ?>" },
   "event": {
     "id": "550e8400-e29b-41d4-a716-446655440000",
+    "type": "event",
     "content": { "title": "Name of the event" }
   }
 }
 
 RULES
 - schema_version is always "<?= OC_VER ?>" for files built from this block
-- event.id must be a UUID v4 — generate a fresh, unique one per file
-- event.content.title is the only other required field
-- All other fields are optional
-- Use kebab-case filenames with .chron extension  (e.g. battle-of-hastings.chron)
+- event.id must be a UUID v4. Generate a fresh, unique one for every file; never reuse the example IDs
+- event.type is required. Use "event" unless "era" or "marker" fits better
+- event.content.title is required
+- Use only the field names listed below. The schema rejects unknown fields everywhere except custom_data
+- Dates use ISO 8601. BCE years are negative and zero-padded to 4 digits: "-0044-03-15" (not "-44-03-15")
+- Use kebab-case filenames with a .chron extension  (e.g. battle-of-hastings.chron)
 
-FULL FIELD REFERENCE
+FIELD REFERENCE  (spec v<?= OC_VER ?>)
 
 meta:
   schema_version    "<?= OC_VER ?>"  (required)
   $schema           "<?= OC_SCHEMA_BASE ?>core.schema.json"  (recommended)
   author            "Name" or ["Name1", "Name2"]
-  license           "CC-BY-4.0" or other SPDX identifier
-  canonical_url     full URL if hosted
+  license           SPDX identifier, e.g. "CC-BY-4.0"
+  generator         name of the tool or AI that produced the file
+  canonical_url     full URL where the file is hosted, if known
 
 event:
   id                UUID v4 string  (required)
-  type              "event" | "era" | "milestone" | "record" | "note"  (default: "event")
+  type              "event" | "era" | "marker"  (required)
+                    event = a point or span in time; era = a named period that contains other
+                    events; marker = a reference point or annotation. ("tombstone" and
+                    "deprecated" are administrative types; only use them if asked.)
 
   content:          (required)
     title           string  (required)
-    description     string — narrative text about the event
-    description_format  "plain" | "markdown" | "html"  (default: "plain")
-    date_label      string — human-readable date for display, e.g. "July 20, 1969"
+    description     string, narrative text about the event
+    description_format  "plain" | "markdown" | "html"  (default "plain"; prefer plain or markdown)
+    date_label      string, human-readable date for display, e.g. "July 20, 1969"
     tags            ["tag1", "tag2", ...]
-    sources         [ { "title": "Source Name", "url": "https://...", "type": "web" } ]
-                    source type options: "primary" | "secondary" | "web" | "academic" | "archive"
+    sources         [ { "url": "https://...", "title": "Source Name", "type": "official" } ]
+                    url, title, and type are required; "description" is optional
+                    type: "wikipedia" | "official" | "academic" | "archive" | "news" |
+                          "reference" | "custom"
+    translations    { "fr": { "title": "...", "description": "...", "date_label": "..." } }
 
   temporal:         (include for any dated event)
+    universe        "real" for real-world events
+    calendar        "gregorian" (default) | "julian" | "islamic" | "hebrew" | "chinese" |
+                    "unix" | "jdn"
     start_value     ISO 8601 string: "1969-07-20" or "1969-07-20T20:17:40Z"
-                    BCE dates use negative years: "-0044-03-15" = March 15, 44 BC
-    end_value       end date for eras or periods (same format as start_value)
-    precision       "millisecond" | "second" | "minute" | "hour" | "day" | "month" |
-                    "year" | "decade" | "century" | "millennium" | "epoch" | "circa"
-    calendar        "gregorian" (default) | "julian" | "islamic" | "hebrew" | "chinese"
+    end_value       end of an era or span, same format as start_value
+    precision       "millisecond" | "second" | "minute" | "hour" | "day" | "month" | "year" |
+                    "decade" | "century" | "millennium" | "epoch" | "circa" | "custom"
     uncertainty     { "type": "range", "margin_value": 50, "margin_unit": "year" }
-                    uncertainty type: "range" | "before" | "after" | "no_earlier_than" | "no_later_than"
+                    type, margin_value, margin_unit are required; optional "confidence" 0 to 1
+                    type: "range" | "before" | "after" | "no_earlier_than" | "no_later_than"
+                    margin_unit: a precision value such as "day" or "year"
+    format_hint     { "pattern": "MMMM D, YYYY", "era_label": null }
 
   spatial:          (include for events with a location)
-    body            "earth" (default) | "moon" | "mars" | "venus" | "mercury" | "sun"
-                    Use any string for fictional worlds or custom locations
+    body            built-ins: "earth" (default) | "moon" | "mars" | "sun"
+                    any other string for other or fictional bodies
+    crs             coordinate reference system, e.g. "wgs84" on Earth
+    region_codes    ["US-CA"]  ISO 3166 country or subdivision codes
+    custom_region   free-text place name, e.g. "Sea of Tranquility"
     geometry        { "type": "Point", "coordinates": [longitude, latitude] }
-    region          { "name": "Region Name", "admin_level": "country" }
+                    type: "Point" | "LineString" | "Polygon"  (GeoJSON order: longitude first)
+                    optional: "radius_meters" (number), "label" (string)
 
-  significance:     (optional — helps timeline viewers prioritize events)
-    value           0–1000  (0 = trivial, 500 = notable, 1000 = civilizational)
+  significance:     (optional, helps timeline viewers prioritize events)
+    value           number 0 to 1000  (0 = trivial, 500 = notable, 1000 = civilizational)
     temporal_scope  "epochal" | "millennial" | "centennial" | "generational" | "decadal" |
                     "annual" | "seasonal" | "monthly" | "weekly" | "daily" | "hourly"
     geographic_scope "global" | "continental" | "national" | "regional" | "local" | "street"
+    metrics         [ { "type": "scientific", "value": 900 } ]
+                    type: "political" | "military" | "economic" | "cultural" | "scientific" |
+                          "technological" | "environmental" | "ecological" | "demographic" |
+                          "social" | "medical" | "religious" | "personal" | "narrative" | "custom"
+
+  relations:        (links to other .chron events only; external links go in content.sources)
+    [ { "type": "follows", "target_id": "UUID of the other event",
+        "target_url": "https://example.com/events/other-event.chron" } ]
+    type and target_id are required
+    type: "parent" | "child" | "precedes" | "follows" | "concurrent_with" | "causes" |
+          "caused_by" | "influences" | "influenced_by" | "contains" | "contained_by" |
+          "contradicts" | "retcons" | "retconned_by" | "variant_of" | "references" | "referenced_by"
+
+  custom_data:      any object for app-specific data; use reverse-domain keys,
+                    e.g. { "com.example.myapp": { "status": "draft" } }
+
+  Also defined, but rarely needed when generating files: media, recurrence, dynamic,
+  and the definitions block for custom calendars and universes. See the full spec.
 
 WORKED EXAMPLE
 {
@@ -277,7 +314,7 @@ WORKED EXAMPLE
   },
   "event": {
     "id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-    "type": "milestone",
+    "type": "event",
     "content": {
       "title": "Apollo 11 Moon Landing",
       "description": "Neil Armstrong and Buzz Aldrin became the first humans to walk on the Moon.",
@@ -285,35 +322,45 @@ WORKED EXAMPLE
       "tags": ["space", "nasa", "moon", "cold-war"],
       "sources": [
         {
+          "url": "https://www.nasa.gov/mission/apollo-11/",
           "title": "NASA Apollo 11 Mission",
-          "url": "https://www.nasa.gov/mission_pages/apollo/apollo-11.html",
-          "type": "web"
+          "type": "official"
         }
       ]
     },
     "temporal": {
+      "universe": "real",
+      "calendar": "gregorian",
       "start_value": "1969-07-20T20:17:40Z",
-      "precision": "second",
-      "calendar": "gregorian"
+      "precision": "second"
     },
     "spatial": {
       "body": "moon",
-      "region": { "name": "Sea of Tranquility" }
+      "custom_region": "Sea of Tranquility",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [23.47314, 0.67416],
+        "label": "Tranquility Base"
+      }
     },
     "significance": {
       "value": 950,
-      "temporal_scope": "epochal",
-      "geographic_scope": "global"
+      "temporal_scope": "generational",
+      "geographic_scope": "global",
+      "metrics": [ { "type": "scientific", "value": 1000 } ]
     }
   }
 }
 
-VALIDATION AND TOOLS
-- Validate files:  https://chronology.studio/tools/validator.php
-- Visualize files: https://chronology.studio/tools/timeline-viewer/
-- Author files:    https://chronology.studio/tools/event-author.php
+VALIDATION
+- Before returning files, check each one against the RULES and FIELD REFERENCE above.
+- If you can run code, also validate each file against the JSON Schema below
+  (JSON Schema 2020-12, e.g. Ajv for JavaScript or jsonschema for Python) and fix any errors.
+- If you cannot run code, tell the user the files have not been schema-validated.
+
+REFERENCES
 - Full spec:       https://openchronology.org/specification.php  (always the latest version)
-- JSON Schemas:    <?= OC_SCHEMA_BASE ?>  (this version)
+- JSON Schemas:    <?= OC_SCHEMA_BASE ?>  (this version; core.schema.json for .chron files)
 - Version registry: <?= OC_REGISTRY_INDEX ?> 
 - Reference parser (ESM, browser-ready): https://openchronology.org/src/openchronology.js</textarea>
       <div class="context-block-footer">
@@ -385,8 +432,8 @@ VALIDATION AND TOOLS
     <div class="section-label">Path A &#8212; Generating .chron files</div>
     <h2 class="section-title" style="margin-top:0">Example prompts for creating event files</h2>
     <div class="section-body">
-      <p>These prompts produce valid <code>.chron</code> files you can load directly into a viewer
-         or the tools at <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>.</p>
+      <p>These prompts produce valid <code>.chron</code> files you can load directly into any OpenChronology
+         viewer or tool, such as <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>.</p>
     </div>
     <div class="use-cases">
 
@@ -407,7 +454,7 @@ VALIDATION AND TOOLS
           <div class="use-case-name">Fiction &amp; World-Building</div>
         </div>
         <div class="use-case-body">
-          <div class="prompt-box">I'm building a fantasy world called Aeryndal. Create .chron files for 8 founding events of the kingdom spanning 1,200 years of in-world history. Use type "era" for multi-century events and "milestone" for pivotal moments.</div>
+          <div class="prompt-box">I'm building a fantasy world called Aeryndal. Create .chron files for 8 founding events of the kingdom spanning 1,200 years of in-world history. Use type "era" for multi-century periods and "event" for pivotal moments.</div>
           <p class="use-case-note"><strong>Tip:</strong> Use any string for <code>body</code> &#8212; e.g. <code>"aeryndal"</code>. The <code>calendar</code> field accepts <code>"gregorian"</code> as a stand-in for custom systems.</p>
         </div>
       </div>
@@ -418,7 +465,7 @@ VALIDATION AND TOOLS
           <div class="use-case-name">Project Management</div>
         </div>
         <div class="use-case-body">
-          <div class="prompt-box">Convert this project plan into .chron files: [paste your milestones]. Use type "milestone" for deliverables and "era" for phases. Set precision to "day" and tag each event with its project phase.</div>
+          <div class="prompt-box">Convert this project plan into .chron files: [paste your milestones]. Use type "event" for deliverables and "era" for phases. Set precision to "day" and tag each event with its project phase.</div>
           <p class="use-case-note"><strong>Tip:</strong> Paste a bullet list of milestones directly into your prompt. The AI will extract dates and structure everything correctly.</p>
         </div>
       </div>
@@ -552,9 +599,11 @@ VALIDATION AND TOOLS
           <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#1e7a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <p class="tip-text"><strong>Always validate generated files.</strong>
-          Drop each file into the
+          Check each file with a validator, such as the
           <a href="https://chronology.studio/tools/validator.php" target="_blank" rel="noopener">Validator</a>
-          at Chronology Studio. It catches missing fields and malformed UUIDs instantly.</p>
+          at Chronology Studio, or any JSON Schema validator pointed at the
+          <a href="<?= OC_SCHEMA_BASE ?>core.schema.json" target="_blank" rel="noopener">core schema</a>.
+          Validation catches missing fields and malformed UUIDs instantly.</p>
       </div>
 
       <div class="tip">
@@ -607,9 +656,9 @@ VALIDATION AND TOOLS
         If you generated .chron files &#8212; Path A
       </h3>
       <p style="font-size:15px;color:var(--ink-soft);margin-bottom:20px;line-height:1.72;">
-        Your AI-generated files are ready to use with the tools at
-        <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>.
-        Everything runs in your browser &#8212; nothing is uploaded to a server.
+        Your AI-generated files work with any OpenChronology tool. One option is
+        <a href="https://chronology.studio" target="_blank" rel="noopener">Chronology Studio</a>,
+        a free demonstration toolset that runs in your browser; nothing is uploaded to a server.
       </p>
       <div class="next-grid">
         <a href="https://chronology.studio/tools/validator.php" class="next-card" target="_blank" rel="noopener">

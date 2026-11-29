@@ -1,4 +1,6 @@
 <?php
+$doc_version = '0.3';  // Version this page documents. RELEASE STEP: update with the page content.
+$doc_page    = 'spec';
 $page_title = 'OpenChronology Specification v0.3';
 $page_desc  = 'The OpenChronology Specification v0.3 — a platform-agnostic open standard for storing, sharing, and visualizing chronological data.';
 $page_url   = 'https://openchronology.org/specification.php';
@@ -391,6 +393,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/partials/header.php';
 
       <!-- Title block -->
       <div class="spec-title-block" id="intro">
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/partials/spec-versions.php'; ?>
         <div class="spec-eyebrow">OpenChronology Specification</div>
         <h1 class="spec-title">Version 0.3</h1>
         <p class="spec-subtitle">Pre-Release Draft — May 2026</p>
