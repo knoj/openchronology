@@ -1,0 +1,2 @@
+{"record_type":"header","schema_version":"0.4","title":"Stream validation fixture","default_universe":"real","default_calendar":"gregorian"}
+{"record_type":"header","schema_version":"0.4","title":"Second header (invalid position)","default_universe":"real","default_calendar":"gregorian"}

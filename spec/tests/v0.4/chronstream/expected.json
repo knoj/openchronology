@@ -1,0 +1,35 @@
+{
+  "description": "Expected results for the v0.4 .chronstream validation fixtures. Lines are 1-based physical line numbers. Stages run in order: framing, schema, stream, reference.",
+  "source": "Proposed by chcbz in GitHub Discussion #2 (v0.4 item #12).",
+  "fixtures": [
+    {
+      "file": "framing-split-event.chronstream",
+      "valid": false,
+      "errors": [
+        {
+          "line": 2,
+          "stage": "framing",
+          "rule": "line-not-complete-json"
+        },
+        {
+          "line": 3,
+          "stage": "framing",
+          "rule": "line-not-complete-json"
+        }
+      ],
+      "notes": "Valid header on line 1. One event object is split across lines 2 and 3, so neither line parses as a JSON object. Both lines must be reported."
+    },
+    {
+      "file": "second-header.chronstream",
+      "valid": false,
+      "errors": [
+        {
+          "line": 2,
+          "stage": "stream",
+          "rule": "header-after-line-1"
+        }
+      ],
+      "notes": "Both lines are complete header objects and pass framing. Line 2 must fail the stream rule that only line 1 may be a header. A validator that checks one object per line, without header order, will miss this."
+    }
+  ]
+}
