@@ -24,5 +24,5 @@ Fixtures 1 and 2 were proposed by chcbz in GitHub Discussion #2.
 
 ## Open points
 
-- Whether "header after line 1" is its own `stream` stage or part of `schema` is still open (Discussion #2, item #12).
+- Resolved (2026-12-08, Discussion #2): "header after line 1" is its own `stream` stage.  A second header can be valid JSON and pass the header schema on its own; only its position makes it invalid.
 - The fixtures use `schema_version: "0.4"` and will validate against the v0.4 header schema once #8 is fixed.
